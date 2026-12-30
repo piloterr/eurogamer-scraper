@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.eurogamer.net/upcoming-video-games-2026-releases",
+  "query": "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/eurogamer/article?${params}`, {

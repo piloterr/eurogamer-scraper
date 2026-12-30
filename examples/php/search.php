@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'https://www.eurogamer.net',
+    'query' => '2026',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/eurogamer/search?' . $params);

@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.eurogamer.net",
+  "query": "2026",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/eurogamer/search?${params}`, {

@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Eurogamer Scraper API by Piloterr – scrape Eurogamer data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=eurogamer-scraper"><img src="images/banner.png" alt="Eurogamer Scraper API by Piloterr – scrape Eurogamer data as JSON" width="100%"></a>
 </p>
 
 # Eurogamer Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=eurogamer-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Eurogamer Scraper API** lets you extract public data from Eurogamer as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Eurogamer Article API** — Read one Eurogamer story: headline, byline, timestamps, and paragraphs.
-- **Eurogamer Search API** — List Eurogamer stories from the front page or a keyword.
+- **Eurogamer Article API** — Get the headline, summary, authors, date, image and text of a Eurogamer video game article from its URL, to follow gaming news.
+- **Eurogamer Search API** — List Eurogamer front-page video game headlines and URLs, or filter them by keyword, to watch gaming news, reviews and guides.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Eurogamer Article API](#eurogamer-article-api) | `/v2/eurogamer/article` | 100 | Read one Eurogamer story |
-| [Eurogamer Search API](#eurogamer-search-api) | `/v2/eurogamer/search` | 100 | List Eurogamer stories from the front page or a keyword. |
+| [Eurogamer Article API](#eurogamer-article-api) | `/v2/eurogamer/article` | 100 | Get the headline, summary, authors, date, image and text of a Eurogamer video game article from its URL, to follow gaming news. |
+| [Eurogamer Search API](#eurogamer-search-api) | `/v2/eurogamer/search` | 100 | List Eurogamer front-page video game headlines and URLs, or filter them by keyword, to watch gaming news, reviews and guides. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=eurogamer-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Eurogamer Article API
 
-Read one Eurogamer story: headline, byline, timestamps, and paragraphs.
+Get the headline, summary, authors, date, image and text of a Eurogamer video game article from its URL, to follow gaming news.
 
 `GET | POST https://api.piloterr.com/v2/eurogamer/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Eurogamer story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Eurogamer article URL from search. |
+| `query` | string | ✅ | Full URL of a page on eurogamer.net, such as a url value returned by Eurogamer Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/eurogamer/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.eurogamer.net/upcoming-video-games-2026-releases",
+        "query": "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue",
     },
     timeout=120,
 )
@@ -93,7 +93,7 @@ type EurogamerArticle = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.eurogamer.net/upcoming-video-games-2026-releases",
+  "query": "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/eurogamer/article?${params}`, {
@@ -114,7 +114,7 @@ POST https://api.piloterr.com/v2/eurogamer/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.eurogamer.net/upcoming-video-games-2026-releases"}
+{"query": "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue"}
 ```
 </details>
 
@@ -124,19 +124,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.eurogamer.net/upcoming-video-games-2026-releases",
-  "title": "Upcoming Video Game Releases November 2026",
+  "url": "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue",
+  "title": "Kingdom Hearts 4 will finish development and launch in 2027, says co-director",
   "authors": [
     "example"
   ],
-  "section": "Guide",
-  "image_url": "https://assetsio.gnwcdn.com/2026-game-release-schedule-header-featuring-ditto-mario-lego-batman-007-leon.jpg?width=1200&height=1200&fit=c…",
+  "section": "News",
+  "image_url": "https://assetsio.gnwcdn.com/Screenshot-2026-08-15-at-12.15.57.png?width=1200&height=1200&fit=crop&quality=100&format=png&enable=upscale&a…",
   "paragraphs": [
-    "All November video game releases for Xbox, PlayStation, Switch, PC and Mobile.",
-    "There are plenty of other games releasing in November 2026 , but one name is dominating the rest. This is the month GTA 6 finally hits co…"
+    "Plus Persona director is aiming for \"JRPG 3.0\" for his next project.",
+    "It's happening: Kingdom Hearts 4 co-director Tai Yasue has confirmed that 2027 will be the year the hugely anticipated game will finally …"
   ],
-  "description": "Here are all the video games releasing in 2026 for PC, PlayStation, Xbox, Switch and Mobile.",
-  "published_at": "2025-12-17T13:56:29.137985+00:00"
+  "description": "Kingdom Hearts 4 co-director Tai Yasue says 2027 is the year development finishes and the game launches, with new worlds and one of the s…",
+  "published_at": "2026-12-28T10:59:30+00:00"
 }
 ```
 
@@ -144,18 +144,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names of the credited authors. |
+| `section` | string | Section of the site, such as News. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Text of the article, one string per paragraph, starting with the standfirst when the page has one. |
+| `description` | string | Short summary published with the article. |
+| `published_at` | string | Publication date and time, ISO 8601 with offset. |
 
 ## Eurogamer Search API
 
-List Eurogamer stories from the front page or a keyword.
+List Eurogamer front-page video game headlines and URLs, or filter them by keyword, to watch gaming news, reviews and guides.
 
 `GET | POST https://api.piloterr.com/v2/eurogamer/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -163,8 +163,8 @@ List Eurogamer stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Eurogamer URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A keyword looked up in front-page titles, or a page URL on eurogamer.net. Empty returns the front page. |
+| `page` | number | — | Page number starting at 1, with 20 results per page. |
 
 ### Python example
 
@@ -177,7 +177,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/eurogamer/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.eurogamer.net",
+        "query": "2026",
     },
     timeout=120,
 )
@@ -194,7 +194,6 @@ type EurogamerSearch = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -206,7 +205,7 @@ type EurogamerSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.eurogamer.net",
+  "query": "2026",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/eurogamer/search?${params}`, {
@@ -227,7 +226,7 @@ POST https://api.piloterr.com/v2/eurogamer/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.eurogamer.net"}
+{"query": "2026"}
 ```
 </details>
 
@@ -240,8 +239,11 @@ Example response from the API reference, abridged — real values depend on the 
   "results": [
     {
       "url": "https://www.eurogamer.net/upcoming-video-games-2026-releases",
-      "title": "2026 Release Schedule",
-      "image_url": "https://assetsio.gnwcdn.com/2026-game-release-schedule-header-featuring-ditto-mario-lego-batman-007-leon.jpg?width=1200&height=1200&fit=c…"
+      "title": "2026 Release Schedule"
+    },
+    {
+      "url": "https://www.eurogamer.net/gta-6-safe-codes-where-find-them",
+      "title": "All GTA 6 Safe Codes"
     }
   ],
   "pagination": {
@@ -258,11 +260,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Matching pages: url, title and, when the card has an image, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (results in this response), total_results, total_pages and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -296,7 +297,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Eurogamer plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Eurogamer plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=eurogamer-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -312,11 +313,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/eurogamer/article` **100**, `/v2/eurogamer/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/eurogamer/article` **100**, `/v2/eurogamer/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=eurogamer-scraper) for plans.
 
 ### What data does the Eurogamer API return?
 
-Each endpoint returns structured JSON: **Eurogamer Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **Eurogamer Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **Eurogamer Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **Eurogamer Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Eurogamer results?
 
@@ -355,20 +356,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=eurogamer-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=eurogamer-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=eurogamer-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=eurogamer-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Eurogamer is a trademark of its respective owner. This repository is not affiliated with or endorsed by Eurogamer. Examples are released under the MIT license.</sub>

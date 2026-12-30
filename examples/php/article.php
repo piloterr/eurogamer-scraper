@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.eurogamer.net/upcoming-video-games-2026-releases',
+    'query' => 'https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/eurogamer/article?' . $params);

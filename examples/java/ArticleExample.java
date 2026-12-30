@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.eurogamer.net/upcoming-video-games-2026-releases");
+        String query = "query=" + enc("https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/eurogamer/article?" + query))

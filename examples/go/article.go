@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.eurogamer.net/upcoming-video-games-2026-releases")
+	params.Set("query", "https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/eurogamer/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
